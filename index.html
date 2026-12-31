@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f7">
+<title>Anu's Little Wonderland ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&family=Pacifico&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff9fc8;--hot:#f47eae;--lav:#c4aaff;--purple:#a98bdb;--cream:#fffaf4;--ink:#65445f;--muted:#987e98;--white:#fff;--shadow:0 12px 35px #b96d9820}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:#fff3f8;overflow-x:hidden;transition:background .6s}
+body::before{content:"";position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 10% 10%,#ffd5e7,transparent 40%),radial-gradient(ellipse at 90% 40%,#e5d6ff,transparent 42%),radial-gradient(ellipse at 45% 100%,#ffe4d4,transparent 45%),#fff5fa;transition:background .6s}
+body.pink::before{background:linear-gradient(145deg,#ffe0ee,#ffb9d5,#ffd9e7)}
+body.lavender::before{background:linear-gradient(145deg,#eee3ff,#d9c4ff,#f8e2ff)}
+body.peach::before{background:linear-gradient(145deg,#ffeadc,#ffd0bd,#ffe5d9)}
+body.blue::before{background:linear-gradient(145deg,#d9edff,#d9ddff,#f3e5ff)}
+body.mint::before{background:linear-gradient(145deg,#dff9ec,#c9f0ed,#e7e8ff)}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible{outline:3px solid #c48bb8;outline-offset:4px}
+::selection{background:#ffc5dc;color:#704365}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(25deg)}}
+@keyframes cloud{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 120px))}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes kitty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes sparkle{0%{transform:scale(0) rotate(0);opacity:1}100%{transform:scale(1.7) rotate(90deg);opacity:0}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#decor{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.float-item{position:absolute;bottom:-50px;animation:rise linear forwards;opacity:.8}
+.sparkle{position:fixed;pointer-events:none;z-index:100;font-size:18px;animation:sparkle .6s forwards}
+.cloud{position:fixed;z-index:-2;font-size:45px;opacity:.5;animation:cloud 35s linear infinite;pointer-events:none}
+nav{width:min(1100px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:10px}
+.brand{font-family:'Pacifico',cursive;color:#e47da9;font-size:23px}
+.nav-links{display:flex;gap:20px;font-size:11px;font-weight:800}
+.nav-links a{color:#966d91;text-decoration:none;transition:.2s}
+.nav-links a:hover{color:#e46eaa}
+.nav-btn{border:0;border-radius:30px;background:#fff;color:#a76b95;padding:10px 15px;box-shadow:var(--shadow);font-weight:800;font-size:11px}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;position:relative}
+.hero-inner{max-width:750px}
+.tag{display:inline-block;background:#fff9;border:1px solid #fff;border-radius:30px;padding:10px 18px;color:#b46b96;font-size:11px;font-weight:900;letter-spacing:2px;box-shadow:var(--shadow);margin-bottom:25px;animation:float 3s infinite}
+.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(55px,10vw,100px);line-height:1.05;color:#b875a1}
+.hero h1 span{display:block;font-family:'Pacifico',cursive;color:#f18bb6;font-size:clamp(50px,9vw,85px);margin-top:12px}
+.hero-desc{color:#957b95;max-width:460px;margin:25px auto;line-height:2;font-size:14px}
+.kitty{display:block;font-size:75px;margin:20px auto;animation:kitty 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px #b67a9b22)}
+.btn{border:0;padding:14px 25px;border-radius:40px;background:linear-gradient(120deg,#ffb1d0,#e5c3ff);color:#754765;font-size:13px;font-weight:900;box-shadow:0 8px 22px #d28eae40;transition:.3s}
+.btn:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 14px 30px #d28eae55}
+.btn:active{transform:scale(.95)}
+.btn.white{background:white;border:1px solid #f4d7e9}
+.hero-bottom{position:absolute;bottom:25px;font-size:10px;letter-spacing:3px;color:#b08aa9}
+section{width:min(1020px,91%);margin:auto;padding:75px 0;scroll-margin-top:20px}
+.section-head{text-align:center;margin-bottom:38px}
+.label{font-size:10px;font-weight:900;color:#e58caf;letter-spacing:3px;margin-bottom:12px}
+.heading{font-family:'DM Serif Display',serif;font-size:clamp(34px,6vw,53px);color:#a96f9b;font-weight:400}
+.heading span{color:#ef91b8;font-style:italic}
+.sub{color:#a38aa0;font-size:12px;line-height:2;max-width:500px;margin:12px auto}
+.card{background:#ffffffba;border:1px solid #fff;border-radius:25px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.year-card{padding:45px 20px;text-align:center;overflow:hidden;position:relative}
+.year-big{font-family:'DM Serif Display',serif;font-size:clamp(85px,17vw,145px);background:linear-gradient(100deg,#f58eb7,#c1a4ed,#f3b5c5);background-size:200%;animation:shimmer 5s linear infinite;color:transparent;background-clip:text;-webkit-background-clip:text}
+.year-card h3{color:#a66d99;font-size:22px;margin:10px 0}
+.year-card p{color:#a28aa0;font-size:13px;line-height:2;max-width:470px;margin:15px auto 25px}
+.decoration{font-size:26px;letter-spacing:15px;animation:twinkle 2s infinite}
+.notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.note{padding:27px;position:relative;overflow:hidden;transition:.35s}
+.note:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 40px #d28eae30}
+.note::before{content:"";position:absolute;width:120px;height:120px;background:#ffb6d41c;border-radius:50%;right:-40px;top:-45px}
+.note .icon{font-size:29px;animation:wiggle 3s infinite;display:inline-block}
+.note h3{font-family:'DM Serif Display',serif;font-size:27px;color:#d57da8;margin:14px 0;font-weight:400}
+.note p{color:#91768d;font-size:13px;line-height:2.05}
+.note small{display:block;margin-top:20px;color:#d58db0;font-weight:900;letter-spacing:1px;font-size:9px}
+.letter{padding:35px 25px;text-align:center}
+.letter-icon{font-size:70px;display:block;animation:float 3s infinite}
+.letter h3{font-family:'DM Serif Display',serif;font-size:30px;color:#ba7b9f;margin:15px}
+.letter-body{display:none;text-align:left;padding:27px;margin-top:25px;background:#fff8fc;border-radius:20px;animation:pop .5s}
+.letter-body.open{display:block}
+.letter-body p{font-size:13px;line-height:2.1;color:#91768d;margin:14px 0}
+.letter-sign{font-family:'Pacifico',cursive;color:#ed8db7;font-size:23px;margin-top:20px}
+.center{text-align:center;padding:32px 22px}
+.big{font-size:52px;display:block;margin-bottom:15px;animation:float 3s infinite}
+.output{font-family:'DM Serif Display',serif;font-size:25px;color:#cf81a7;line-height:1.5;min-height:75px;display:flex;align-items:center;justify-content:center;margin:18px 0}
+.jar{font-size:85px;background:none;border:0;animation:float 3s infinite;transition:.3s}
+.jar:hover{transform:rotate(-12deg) scale(1.12)}
+.wish-text{font-family:'DM Serif Display',serif;font-size:24px;color:#cb83a6;min-height:75px;margin:18px auto;max-width:460px;line-height:1.5}
+.moods{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mood{border:1px solid #f1d5e7;border-radius:30px;padding:12px 17px;background:white;color:#a36c92;font-size:12px;font-weight:800;transition:.25s}
+.mood:hover,.mood.active{background:#f7b8d4;color:white;transform:scale(1.06)}
+.mood-result{color:#b57a9f;font-size:13px;line-height:1.9;margin-top:22px;min-height:55px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.theme{border:2px solid white;border-radius:17px;padding:9px;background:#fff8;box-shadow:var(--shadow);transition:.3s;color:#916b89;font-size:11px;font-weight:900}
+.theme:hover{transform:translateY(-6px) rotate(2deg);border-color:#f4accb}
+.swatch{height:75px;border-radius:11px;margin-bottom:9px}
+.upload{display:inline-block;padding:13px 20px;background:white;color:#a56e94;border:1px dashed #e6a9ca;border-radius:15px;font-size:12px;font-weight:900;cursor:pointer;margin-top:22px}
+.upload input{display:none}
+.game-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.game{text-align:center;padding:25px}
+.game h3{font-family:'DM Serif Display',serif;font-size:27px;color:#ca7fa5;margin:10px}
+.game p{color:#a38a9d;font-size:11px;line-height:1.9;margin-bottom:15px}
+.result{font-size:12px;color:#bd7fa0;min-height:35px;margin-top:15px}
+.catch-area{height:175px;border:2px dashed #efc4dc;background:#fff8fc;border-radius:18px;position:relative;overflow:hidden;margin:15px 0}
+.catch-star{position:absolute;background:none;border:0;font-size:26px;animation:pop .2s}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:280px;margin:15px auto}
+.tile{height:54px;background:#fce6f1;border:1px solid #f5d0e4;border-radius:12px;font-size:23px;transition:.25s;color:#a8759a}
+.tile:hover{transform:scale(1.07)}
+.tile.matched{background:#e6ddfa}
+.question{font-family:'DM Serif Display',serif;font-size:25px;color:#b9789d;margin:15px 0 22px}
+.answers{display:grid;gap:10px;max-width:450px;margin:auto}
+.answers button{background:white;border:1px solid #f3d8e8;padding:13px;border-radius:13px;color:#9d7193;font-size:12px;font-weight:700}
+.answers button:hover{background:#ffe9f3}
+.surprises{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.surprise{padding:23px 12px;text-align:center;cursor:pointer;transition:.3s}
+.surprise:hover{transform:translateY(-8px) rotate(2deg)}
+.surprise .emoji{font-size:40px}
+.surprise h3{font-size:13px;color:#bb7c9e;margin:12px 0}
+.surprise p{display:none;color:#977a90;font-size:12px;line-height:1.8}
+.surprise.open p{display:block;animation:pop .3s}
+.final{text-align:center;padding:110px 15px}
+.final-kitty{font-size:75px;animation:kitty 3s infinite;display:block}
+.final h2{font-family:'Pacifico',cursive;font-size:clamp(39px,8vw,75px);color:#e78bb4;margin:25px 0}
+.final p{max-width:480px;margin:15px auto 25px;color:#9a8098;font-size:13px;line-height:2.1}
+.final .love{font-family:'DM Serif Display',serif;color:#c48bb6;font-size:25px;font-style:italic}
+footer{text-align:center;padding:30px 15px;border-top:1px solid #f1d6e6;color:#a88ba1;font-size:11px;line-height:2.2}
+footer span{font-family:'Pacifico',cursive;color:#e48ab1;font-size:21px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:200;background:white;color:#a96992;border:2px solid #f6c5dd;border-radius:30px;padding:13px 20px;box-shadow:var(--shadow);font-weight:900;font-size:12px;transition:.3s;width:max-content;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.nav-links{display:none}.notes-grid,.game-grid{grid-template-columns:1fr}.themes{grid-template-columns:repeat(3,1fr)}.surprises{grid-template-columns:1fr}section{padding:58px 0}.hero{min-height:82vh}.note{padding:24px}.letter-body{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="decor"></div><div id="toast"></div>
+<nav>
+ <div class="brand">Anu's world ♡</div>
+ <div class="nav-links"><a href="#notes">NOTES</a><a href="#letter">LETTER</a><a href="#games">GAMES</a><a href="#themes">THEMES</a></div>
+ <button class="nav-btn" onclick="toast('Hiii pretty girl! 🎀')">♡ Hello Anu</button>
+</nav>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="tag">🎀 A LITTLE NEW YEAR GIFT 🎀</div>
+  <h1>Hey, pretty girl!<span>Anuuuu ♡</span></h1>
+  <div class="kitty">🐱</div>
+  <p class="hero-desc">I made a little world for you. Filled with pink things, tiny surprises, sweet notes and lots of love. So take your time and explore, okay?</p>
+  <button class="btn" onclick="start()">Come insideee ♡</button>
+  <div style="margin-top:25px;color:#bd91b0;font-size:12px">✿ made especially for you ✿</div>
+ </div>
+ <div class="hero-bottom">SCROLL TO EXPLORE ↓</div>
+</header>
+<section class="reveal" id="newyear">
+ <div class="section-head"><div class="label">01 · A NEW LITTLE CHAPTER</div><h2 class="heading">Hello, <span>2027!</span></h2><p class="sub">A whole new year of opportunities, smiles and beautiful little things.</p></div>
+ <div class="card year-card"><div class="decoration">✧ 🎀 ✧</div><div class="year-big">2027</div><h3>Another year to shine, Anuuu!</h3>
+ <p>I hope this year brings you a peaceful heart, beautiful opportunities, good health, genuine smiles and all the little things you've been wishing for.</p>
+ <button class="btn" onclick="celebrate()">Let's make it sparkle! ✨</button></div>
+</section>
+<section class="reveal" id="notes">
+ <div class="section-head"><div class="label">02 · A FEW WORDS FOR YOU</div><h2 class="heading">Open when you need <span>a little love.</span></h2><p class="sub">Six little letters, all written with you in mind. 💌</p></div>
+ <div class="notes-grid">
+  <div class="card note"><div class="icon">🌷</div><h3>My pretty girl</h3><p>I hope you enter this year knowing just how special you are. Not because of anything you achieve or how much you manage to do, but simply because you're you. I love the little things about you, the way you talk about random stuff, your silly moments and all those tiny details that make you different. I hope you never feel like you need to change yourself to be worthy of love or appreciation. You already deserve both. Please don't forget that, okay?</p><small>LOTS OF LOVE, JUST FOR YOU ♡</small></div>
+  <div class="card note"><div class="icon">🧸</div><h3>When life gets a little too much</h3><p>Anu, you don't have to carry every little worry all by yourself. I know sometimes your mind can get busy thinking about a hundred different things, but I hope you learn to give yourself some breathing room this year. You don't have to solve everything immediately. Take your time, rest when you need to and remember that having a difficult day doesn't make you any less capable. I want you to look after yourself with the same care you so naturally give to other people.</p><small>BE GENTLE WITH YOURSELF 🎀</small></div>
+  <div class="card note"><div class="icon">🦋</div><h3>I'm rooting for you</h3><p>I genuinely want to see you do all the things you've been hoping for. I hope you get opportunities that excite you, find confidence in your abilities and feel proud of every little step. Even if something takes longer than expected, don't lose faith in yourself. You have so much room to grow and so many lovely things ahead of you. And please remember, you don't have to compete with anyone. Your journey is yours. I'll be cheering for you through the little wins too.</p><small>YOUR PERSONAL CHEERING SQUAD 💗</small></div>
+  <div class="card note"><div class="icon">💌</div><h3>A little thing about us</h3><p>I hope this year gives us more random conversations, silly jokes, unexpected laughter and those little moments when everything just feels right. I know neither of us is perfect and we won't always understand everything immediately. But I want us to keep communicating, being patient and making an effort to understand each other. I don't need every day to be perfect. I just want us to keep growing together and making this relationship a happy place for both.</p><small>MY FAVOURITE LITTLE TEAM 🫶🏻</small></div>
+  <div class="card note"><div class="icon">☁️</div><h3>Little happiness for you</h3><p>I wish you more mornings when you wake up feeling rested, more evenings when you can relax without worrying about everything, more reasons to laugh until your cheeks hurt and more days when you genuinely feel good about yourself. I hope you find happiness in your favourite songs, little treats, random conversations and all the simple things. Life doesn't always need to be a big adventure to be beautiful. Sometimes the tiniest moments are enough.</p><small>COLLECT ALL THE LITTLE SMILES 🌸</small></div>
+  <div class="card note"><div class="icon">💗</div><h3>One last thing, sweetheart</h3><p>Thank you for being part of my life, Anu. I might not always find the perfect words or express everything exactly how I want to, but I hope you never doubt that you mean a lot to me. I love your sweet side, your random side, your overthinking little brain and all the things that make you the person I fell for. I hope we keep choosing understanding over assumptions and love over unnecessary distance. I love youuu, and I'm really glad it's you.</p><small>ALWAYS A LITTLE EXTRA LOVE FOR YOU 💋</small></div>
+ </div>
+</section>
+<section class="reveal" id="letter">
+ <div class="section-head"><div class="label">03 · A SECRET LITTLE LETTER</div><h2 class="heading">A letter for <span>my Anu.</span></h2><p class="sub">Psst... there's something inside this envelope!</p></div>
+ <div class="card letter"><span class="letter-icon">💌</span><h3>To my favourite girl</h3><p class="sub">Only open when you're ready for some sweetness.</p><button class="btn" onclick="openLetter()">Open the envelope 🎀</button>
+ <div class="letter-body" id="letterBody">
+ <p>Happiest New Year, my Anuuu! 💗</p>
+ <p>So, I wanted to make something special for you instead of just sending another ordinary message. I hope you like this little world I've made.</p>
+ <p>I really want this year to be good to you. I want you to have more peaceful days, more confidence in yourself, good health and so many reasons to smile. I hope the things you've been working towards slowly fall into place.</p>
+ <p>And about us, I hope we keep finding ways to make each other feel loved and understood. I want the random calls, the silly conversations, the teasing, the little updates about our days and all those ordinary things that mean so much.</p>
+ <p>I don't want you to put pressure on yourself to be perfect. I love having you in my life, and I want you to feel that without having to question it. You deserve reassurance, kindness and a whole lot of happiness.</p>
+ <p>Take care of yourself, keep chasing your dreams and never underestimate how much you can do. I'm proud of you, and I'll always be rooting for you.</p>
+ <p>Here's to a new year and hopefully lots of lovely little reasons for us to smile. I love you sooooo muchhh. 💗</p>
+ <div class="letter-sign">Your favourite human ♡</div></div></div>
+</section>
+<section class="reveal">
+ <div class="section-head"><div class="label">04 · DAILY DOSE OF CUTENESS</div><h2 class="heading">Hey, <span>cutie!</span></h2><p class="sub">A random compliment generator, because why not?</p></div>
+ <div class="card center"><span class="big">🌸</span><div class="output" id="compliment">You are somebody's favourite person, you know that? 💗</div><button class="btn" onclick="compliment()">Tell me another!</button></div>
+</section>
+<section class="reveal">
+ <div class="section-head"><div class="label">05 · A JAR FULL OF DREAMS</div><h2 class="heading">Little wishes for <span>Anu.</span></h2><p class="sub">Pick a tiny wish for your new year.</p></div>
+ <div class="card center"><button class="jar" onclick="wish()">🫙</button><p style="font-size:11px;color:#b78da7;font-weight:900">TAP THE JAR, PRETTY GIRL</p><div class="wish-text" id="wishText">Your little wish is waiting inside... ✨</div><button class="btn white" onclick="wish()">Pick another wish ♡</button></div>
+</section>
+<section class="reveal">
+ <div class="section-head"><div class="label">06 · HOW ARE YOU FEELING?</div><h2 class="heading">Pick your <span>mood!</span></h2><p class="sub">A little message for whichever mood you're in.</p></div>
+ <div class="card center"><div class="moods">
+ <button class="mood" onclick="mood(this,'happy')">🥰 Happy</button><button class="mood" onclick="mood(this,'tired')">🥱 Tired</button><button class="mood" onclick="mood(this,'sad')">🥺 Sad</button><button class="mood" onclick="mood(this,'excited')">✨ Excited</button><button class="mood" onclick="mood(this,'sleepy')">😴 Sleepy</button><button class="mood" onclick="mood(this,'confused')">🌧️ Confused</button>
+ </div><div class="mood-result" id="moodResult">Choose one, I'll leave a little message for you. 💌</div></div>
+</section>
+<section class="reveal" id="themes">
+ <div class="section-head"><div class="label">07 · YOUR LITTLE AESTHETIC</div><h2 class="heading">Change the <span>vibe!</span></h2><p class="sub">Pick your favourite pastel world.</p></div>
+ <div class="card center"><div class="themes">
+ <button class="theme" onclick="setTheme('')"><div class="swatch" style="background:linear-gradient(135deg,#ffd5e7,#d8c3ff)"></div>Dreamy</button>
+ <button class="theme" onclick="setTheme('pink')"><div class="swatch" style="background:linear-gradient(135deg,#ffb1d0,#fae1ed)"></div>Pink</button>
+ <button class="theme" onclick="setTheme('lavender')"><div class="swatch" style="background:linear-gradient(135deg,#c6a7f5,#f2d7ff)"></div>Lavender</button>
+ <button class="theme" onclick="setTheme('peach')"><div class="swatch" style="background:linear-gradient(135deg,#ffbd9c,#ffeadc)"></div>Peach</button>
+ <button class="theme" onclick="setTheme('blue')"><div class="swatch" style="background:linear-gradient(135deg,#a7d3f5,#d9c7ff)"></div>Blue</button>
+ </div>
+ <label class="upload">🖼️ Upload your own wallpaper<input type="file" accept="image/*" id="uploadBg"></label>
+ <div style="margin-top:18px"><button class="btn white" onclick="setTheme('')">Reset theme ↺</button></div></div>
+</section>
+<section class="reveal" id="games">
+ <div class="section-head"><div class="label">08 · PLAY TIME!</div><h2 class="heading">Let's have some <span>fun!</span></h2><p class="sub">Little games made for the cutest visitor of this website.</p></div>
+ <div class="game-grid">
+ <div class="card game"><span class="big">⭐</span><h3>Catch the hearts</h3><p>Tap as many floating hearts as possible before time runs out!</p><p>Score: <b id="score">0</b> · Time: <b id="time">15</b>s</p><div class="catch-area" id="catchArea"></div><button class="btn" id="catchBtn" onclick="startCatch()">Start game!</button><div class="result" id="catchResult"></div></div>
+ <div class="card game"><span class="big">🧩</span><h3>Kitty matching</h3><p>Find the matching cute little pairs. Can you find them all?</p><p>Moves: <b id="moves">0</b></p><div class="memory" id="memory"></div><button class="btn white" onclick="resetMemory()">Play again ↻</button><div class="result" id="memoryResult">Find all the pairs!</div></div>
+ <div class="card game"><span class="big">🎯</span><h3>Pick the lucky star</h3><p>Three little stars. One special surprise. Choose one!</p>
+ <div style="display:flex;justify-content:center;gap:18px;margin:25px 0"><button class="jar" style="font-size:40px" onclick="lucky(this)">⭐</button><button class="jar" style="font-size:40px" onclick="lucky(this)">⭐</button><button class="jar" style="font-size:40px" onclick="lucky(this)">⭐</button></div>
+ <div class="result" id="luckyResult">Choose your lucky star!</div><button class="btn white" onclick="resetLucky()">Try again ↻</button></div>
+ <div class="card game"><span class="big">💗</span><h3>Love quiz</h3><p>A few little questions. Let's see if you know the answers!</p><div class="question" id="question">What's my biggest wish for you?</div><div class="answers" id="answers"></div><div class="result" id="quizResult"></div><button class="btn white" style="margin-top:12px" onclick="nextQuestion()">Next question →</button></div>
+ </div>
+</section>
+<section class="reveal">
+ <div class="section-head"><div class="label">09 · SECRET LITTLE THINGS</div><h2 class="heading">Open your <span>surprises!</span></h2><p class="sub">Tap each cute gift to discover a little message.</p></div>
+ <div class="surprises">
+ <div class="card surprise" onclick="this.classList.toggle('open')"><div class="emoji">🎀</div><h3>Gift no. 1</h3><p>I hope you never forget that you're doing your best, and that's worth celebrating.</p></div>
+ <div class="card surprise" onclick="this.classList.toggle('open')"><div class="emoji">🐱</div><h3>Gift no. 2</h3><p>A tiny kitty has a message for you: You're loved, you're special and you deserve happiness!</p></div>
+ <div class="card surprise" onclick="this.classList.toggle('open')"><div class="emoji">💝</div><h3>Gift no. 3</h3><p>My favourite part of this new year? Getting another chance to love you. ♡</p></div>
+ </div>
+</section>
+<section class="reveal">
+ <div class="section-head"><div class="label">10 · A LITTLE WARMTH</div><h2 class="heading">Virtual hugs <span>for you!</span></h2></div>
+ <div class="card center"><span class="big" id="hugEmoji">🧸</span><div class="output" id="hugText">Sending you a little warmth through the screen.</div><button class="btn" onclick="hug()">Give me a hug 🫂</button></div>
+</section>
+<section class="final reveal">
+ <span class="final-kitty">🐱</span><div class="label">AND THAT'S A LITTLE GIFT FOR YOU</div><h2>Happy New Year, Anuuu!</h2>
+ <p>I hope this year is filled with lovely surprises, good health, peaceful days, exciting opportunities and a thousand little reasons to smile. Keep being your sweet self, take care of yourself and never stop believing in your dreams.</p>
+ <div class="love">I love youuu so muchhh! 💗</div>
+ <div style="margin-top:30px"><button class="btn" onclick="finalParty()">One last surpriseeee 🎉</button></div>
+</section>
+<footer>Made with lots of love, especially for you.<br><span>Anu's little wonderland ♡</span><br>✧ 2027 ✧</footer>
+<script>
+// Reveal sections safely: if observer is unavailable, show everything.
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+if('IntersectionObserver' in window){
+ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+}
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function start(){document.getElementById('newyear').scrollIntoView({behavior:'smooth'});party()}
+document.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.surprise')){for(let i=0;i<3;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=['✨','💗','✧'][i];s.style.left=(e.clientX+(Math.random()*35-17))+'px';s.style.top=(e.clientY+(Math.random()*35-17))+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),700)}}});
+function party(){for(let i=0;i<12;i++){setTimeout(()=>{const e=document.createElement('div');e.style.cssText=`position:fixed;left:${Math.random()*100}%;top:${Math.random()*75}%;font-size:30px;z-index:100;pointer-events:none;animation:pop .5s`;e.textContent=['🎉','✨','💗','🌸','🎀'][Math.floor(Math.random()*5)];document.body.appendChild(e);setTimeout(()=>e.remove(),900)},i*100)}}
+function celebrate(){party();toast("YAYYYYY! Let's celebrate! 🎉")}
+function openLetter(){const b=document.getElementById('letterBody');b.classList.toggle('open');toast(b.classList.contains('open')?'A letter just for you! 💌':'Letter closed ♡')}
+const compliments=["Your smile is one of the cutest things ever. 🌷","I hope you know how much your presence matters.","You're a little sunshine wrapped in a human. ☀️","You deserve the softest days and happiest moments.","I love the way you make even random conversations special.","You're someone's favourite girl. Hehe. 💗","You have such a lovely heart, Anu.","You're doing amazing, even when you don't realise it.","Your happiness is always worth celebrating.","You are enough, exactly as you are. 🎀","I hope you never stop being your adorable self.","You're my favourite little notification. 💌"];
+let lastComp=-1;
+function compliment(){let n;do{n=Math.floor(Math.random()*compliments.length)}while(n===lastComp);lastComp=n;const el=document.getElementById('compliment');el.textContent=compliments[n];el.style.animation='pop .4s'}
+const wishes=["A year filled with peaceful mornings and lovely nights. 🌙","A little more confidence and a lot more happiness.","All your dreams finding their way towards reality. 🦋","More reasons to laugh until your cheeks hurt.","Beautiful opportunities and exciting new beginnings.","Good health, genuine smiles and endless little blessings.","A heart that feels understood, appreciated and loved.","A year full of your favourite songs and happy moments.","A thousand tiny reasons to smile. 💗","More time for yourself and all the things you love."];
+let lastWish=-1;
+function wish(){let n;do{n=Math.floor(Math.random()*wishes.length)}while(n===lastWish);lastWish=n;const el=document.getElementById('wishText');el.textContent=wishes[n];el.style.animation='pop .4s'}
+const moodMessages={happy:"YAYYY! Keep that smile going, pretty girl! I hope the happiness stays all day. 💗",tired:"Little reminder: you can take a break. Have some water and be gentle with yourself. 🧸",sad:"Sending you a little virtual hug. You don't have to pretend to be okay. Take your time. 🌷",excited:"OHHH! I hope whatever you're excited about turns out even better than you imagined! ✨",sleepy:"Sleep well, pretty girl. Rest is important too. Sweet dreams whenever you go to sleep. 🌙",confused:"One thing at a time, okay? You don't have to figure everything out today. 🫂"};
+function mood(btn,m){document.querySelectorAll('.mood').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('moodResult').textContent=moodMessages[m]}
+function setTheme(t){document.body.classList.remove('pink','lavender','peach','blue','mint');if(t)document.body.classList.add(t);document.body.style.backgroundImage='';toast('New aesthetic unlocked! 🎀')}
+let bgURL=null;
+document.getElementById('uploadBg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Please choose an image file.');return}if(f.size>8*1024*1024){toast('Please choose an image below 8 MB.');return}if(bgURL)URL.revokeObjectURL(bgURL);bgURL=URL.createObjectURL(f);document.body.classList.remove('pink','lavender','peach','blue','mint');document.body.style.backgroundImage=`linear-gradient(#fff0f788,#fff0f788),url("${bgURL}")`;document.body.style.backgroundSize='cover';document.body.style.backgroundAttachment='fixed';document.body.style.backgroundPosition='center';toast('Your wallpaper is ready! 💗')});
+let score=0,seconds=15,game=null,spawn=null,running=false;
+function startCatch(){if(running)return;running=true;score=0;seconds=15;document.getElementById('score').textContent=0;document.getElementById('time').textContent=15;document.getElementById('catchArea').innerHTML='';document.getElementById('catchBtn').disabled=true;document.getElementById('catchResult').textContent='Catch those hearts!';spawn=setInterval(()=>{if(!running)return;const area=document.getElementById('catchArea');const b=document.createElement('button');b.className='catch-star';b.textContent=['💗','⭐','🌸','🎀'][Math.floor(Math.random()*4)];b.style.left=Math.random()*82+'%';b.style.top=Math.random()*72+'%';b.onclick=()=>{if(!running)return;score++;document.getElementById('score').textContent=score;b.remove()};area.appendChild(b);setTimeout(()=>b.remove(),1200)},450);game=setInterval(()=>{seconds--;document.getElementById('time').textContent=seconds;if(seconds<=0){clearInterval(game);clearInterval(spawn);running=false;document.getElementById('catchArea').innerHTML='';document.getElementById('catchBtn').disabled=false;document.getElementById('catchResult').textContent=`You caught ${score} hearts! So cuteee! 💗`}},1000)}
+const symbols=['🐱','🎀','💗','🌸','🦋','⭐'];let deck=[],first=null,locked=false,moves=0,matched=0;
+function resetMemory(){deck=[...symbols,...symbols].sort(()=>Math.random()-.5);first=null;locked=false;moves=0;matched=0;document.getElementById('moves').textContent='0';document.getElementById('memoryResult').textContent='Find all six pairs!';const area=document.getElementById('memory');area.innerHTML='';deck.forEach(s=>{const b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.symbol=s;b.onclick=()=>flipTile(b);area.appendChild(b)})}
+function flipTile(b){if(locked||b.classList.contains('matched')||b.textContent!=='?')return;b.textContent=b.dataset.symbol;if(!first){first=b;return}moves++;document.getElementById('moves').textContent=moves;if(first.dataset.symbol===b.dataset.symbol){first.classList.add('matched');b.classList.add('matched');matched++;first=null;if(matched===6){document.getElementById('memoryResult').textContent='YOU DID ITTT! Kitty is proud of you! 🐱💗';party()}}else{locked=true;const old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';locked=false},700)}}
+function lucky(btn){document.querySelectorAll('#games .game:nth-child(3) .jar').forEach(s=>s.disabled=true);btn.textContent='💗';document.getElementById('luckyResult').textContent='You found the lucky star! Your little wish: a year full of happiness! 🎀'}
+function resetLucky(){document.querySelectorAll('#games .game:nth-child(3) .jar').forEach(s=>{s.textContent='⭐';s.disabled=false});document.getElementById('luckyResult').textContent='Choose your lucky star!'}
+const qs=[{q:'What do I wish for you most this year?',a:['Your happiness and peace 🌷','More homework 😂','Less sleep 🥲'],correct:0,ok:'Of course! Your happiness comes first. 💗'},{q:'What should you remember on difficult days?',a:['I must be perfect','I deserve patience and rest','I should never slow down'],correct:1,ok:'Exactly! Be gentle with yourself. 🧸'},{q:'What do I want more of between us?',a:['Unnecessary arguments','Understanding and silly talks','Competition'],correct:1,ok:'YESSS! More understanding and more laughter. 💌'},{q:'What should you never forget?',a:['You are loved and appreciated','You need to impress everyone','You cannot make mistakes'],correct:0,ok:'Always remember that, Anuuu! 💗'}];
+let qi=0;
+function showQuiz(){const q=qs[qi];document.getElementById('question').textContent=q.q;const a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>checkQuiz(i);a.appendChild(b)});document.getElementById('quizResult').textContent=''}
+function checkQuiz(i){const q=qs[qi];document.getElementById('quizResult').textContent=i===q.correct?q.ok:'Hehe, try another answer! 💗'}
+function nextQuestion(){qi=(qi+1)%qs.length;showQuiz()}
+function hug(){hugCount++;document.getElementById('hugEmoji').textContent='🫂';document.getElementById('hugText').textContent=hugCount===1?'Sending you the warmest hug ever. Take care of yourself, pretty girl. 💗':"Another huggg! And another reminder that you're very special. 🎀";party()}
+let hugCount=0;
+function finalParty(){party();toast('HAPPY NEW YEAR ANUUUU! I LOVE YOU! 💗')}
+resetMemory();showQuiz();
+</script>
+</body>
+</html>
